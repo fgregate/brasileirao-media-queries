@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brasileirão Responsivo — Exercício de Media Queries CSS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="exercicio.css">
+</head>
+<body>
+
+  <!-- 1. HUD SUPERIOR (TEMA TRANSMISSÃO ESPORTIVA) -->
+  <header class="topo-hud" id="topo-hud">
+    <div class="hud-marca">
+      <img src="site/img/logo-brasileirao.svg" alt="Logo Brasileirão Responsivo" class="hud-logo">
+      <div class="hud-titulo">
+        <h1>BRASILEIRÃO RESPONSIVO</h1>
+        <span>Exercício Autoinstrucional • Media Queries CSS</span>
+      </div>
+    </div>
+
+    <div class="hud-status">
+      <div class="aluno-badge" title="Técnico e time do coração">
+        <img id="hud-time-escudo" src="site/img/logo-brasileirao.svg" alt="Escudo do time" class="hud-escudo-mini">
+        <div class="aluno-texto">
+          <strong id="aluno-nome-display">Não identificado</strong>
+          <span id="aluno-time-display">Escolha seu time</span>
+        </div>
+      </div>
+
+      <div class="tabela-badge" id="tabela-badge" title="Sua posição na tabela conforme sua pontuação">
+        <span id="posicao-tabela">📊 20º — Z4 😬</span>
+      </div>
+
+      <div class="cronometro-badge" title="Tempo de jogo decorrido">
+        <span>⏱️</span>
+        <span id="tempo-cronometro">00:00:00</span>
+      </div>
+
+      <div class="placar-badge" title="Pontuação total (0 a 100)">
+        <span id="placar-pontos">0 / 100 pts</span>
+      </div>
+    </div>
+
+    <div class="hud-botoes">
+      <button class="btn-hud btn-som" id="btn-som" type="button" title="Ativar ou desativar sons (apito e torcida)">🔇</button>
+      <button class="btn-hud btn-previa" id="btn-abrir-previa" type="button" title="Abrir simulador de telas e prévia ao vivo">🏟️ Prévia</button>
+      <button class="btn-hud btn-modelo" id="btn-ver-modelo" type="button" title="Ver os modelos prontos em Celular, Tablet e Desktop">🖼️ Ver Modelo</button>
+      <button class="btn-hud btn-recomecar" id="btn-recomecar" type="button" title="Apagar progresso atual e recomeçar do zero">🔄</button>
+      <button class="btn-hud btn-entregar" id="btn-entregar" type="button" title="Finalizar exercício e enviar resultado ao professor">📤 Entregar</button>
+    </div>
+  </header>
+
+  <!-- 2. ÁREA DE TRABALHO (3 COLUNAS) -->
+  <main class="area-trabalho">
+
+    <!-- COLUNA 1: RODADAS, PRELEÇÃO (AULA + LAB + QUIZ) E EM CAMPO (PRÁTICA) -->
+    <aside class="coluna-instrucoes">
+      <nav class="seletor-etapas" id="seletor-etapas" aria-label="Rodadas do exercício"></nav>
+
+      <div class="abas-modo">
+        <button class="aba-modo-btn ativa" id="tab-prelecao" type="button" data-modo="prelecao" title="Ler a aula, testar o laboratório e responder o quiz">📢 Preleção</button>
+        <button class="aba-modo-btn" id="tab-campo" type="button" data-modo="campo" title="Praticar encaixando os blocos no código">⚽ Em campo</button>
+      </div>
+
+      <!-- MODO AULA (PRELEÇÃO) -->
+      <div class="conteudo-etapa" id="painel-prelecao">
+        <div class="etapa-cabecalho-card">
+          <span class="etapa-badge-topo" id="aula-badge">Rodada 1</span>
+          <h2 class="etapa-titulo-texto" id="aula-titulo">Título da aula</h2>
+        </div>
+
+        <div class="aula-texto" id="aula-texto"></div>
+
+        <div class="aula-codigo-box" id="aula-codigo-box">
+          <div class="aula-codigo-topo">
+            <span id="aula-codigo-lang">CSS</span>
+            <button class="btn-copiar" id="btn-copiar-aula" type="button" title="Copiar código de exemplo">📋 Copiar</button>
+          </div>
+          <pre id="aula-codigo-pre"></pre>
+        </div>
+
+        <div id="aula-labs-container" class="aula-labs-container"></div>
+
+        <div class="quiz-box" id="quiz-box">
+          <h4>⚽ Checagem rápida (libera a prática)</h4>
+          <p class="quiz-pergunta" id="quiz-pergunta"></p>
+          <div class="quiz-opcoes" id="quiz-opcoes"></div>
+          <p class="quiz-feedback" id="quiz-feedback"></p>
+        </div>
+
+        <div class="rodape-prelecao">
+          <button class="btn-ir-campo" id="btn-ir-campo" type="button" title="Ir para a prática desta rodada">Ir para Em campo ⚽ →</button>
+        </div>
+      </div>
+
+      <!-- MODO PRÁTICA (EM CAMPO) -->
+      <div class="conteudo-etapa oculto" id="painel-campo">
+        <div class="etapa-cabecalho-card">
+          <span class="etapa-badge-topo" id="etapa-badge">Rodada 1 • 10 pts</span>
+          <h2 class="etapa-titulo-texto" id="etapa-titulo">Título da etapa</h2>
+        </div>
+
+        <p class="etapa-enunciado" id="etapa-enunciado"></p>
+
+        <div class="secao-guia-card">
+          <h4>📋 Passo a Passo</h4>
+          <ol class="lista-passos" id="etapa-passos"></ol>
+        </div>
+
+        <!-- Área especial da Etapa 8 (digitada) -->
+        <div class="secao-guia-card oculto" id="etapa8-box">
+          <h4>✍️ Escreva sua Media Query</h4>
+          <p class="etapa8-info">Copie o modelo abaixo, preencha os espaços e cole na área de código:</p>
+          <div class="aula-codigo-box">
+            <div class="aula-codigo-topo">
+              <span>Modelo para copiar</span>
+              <button class="btn-copiar" id="btn-copiar-modelo8" type="button" title="Copiar modelo da Etapa 8">📋 Copiar</button>
+            </div>
+            <pre>@media (______: ____px) {
+  .artilharia {
+    grid-template-columns: ________;
+  }
+}</pre>
+          </div>
+          <div class="editor-digitado-wrap">
+            <div class="editor-digitado-nums" id="etapa8-nums">1</div>
+            <textarea id="etapa8-textarea" class="editor-digitado" spellcheck="false" placeholder="Cole ou digite sua @media aqui..." title="Área de código da Etapa 8"></textarea>
+          </div>
+          <div id="etapa8-checks" class="etapa8-checks"></div>
+        </div>
+
+        <div class="secao-guia-card">
+          <h4>💡 Dicas do Técnico</h4>
+          <ul class="lista-dicas" id="etapa-dicas"></ul>
+        </div>
+      </div>
+
+      <div class="rodape-instrucoes oculto" id="rodape-campo">
+        <div class="rodape-botoes">
+          <button class="btn-validar-etapa" id="btn-validar-etapa" type="button" title="Conferir sua resposta nesta rodada">⚽ Validar Etapa</button>
+          <button class="btn-var" id="btn-var" type="button" title="Mostrar quais lacunas estão certas ou erradas (após validar)">📺 Chamar o VAR (3)</button>
+        </div>
+        <span class="etapa-score-resultado" id="etapa-score-resultado">Ainda não validada</span>
+      </div>
+    </aside>
+
+    <!-- COLUNA 2: EDITOR DE CÓDIGO -->
+    <section class="coluna-editor">
+      <div class="abas-editor">
+        <button class="aba-editor-item ativa" type="button" data-arquivo="html" title="Editar o arquivo index.html">📄 index.html</button>
+        <button class="aba-editor-item" type="button" data-arquivo="css" title="Editar o arquivo style.css">🎨 style.css</button>
+        <div class="legenda-media" id="legenda-media">
+          <span class="leg-item"><i class="cor-tab"></i> 768px Tablet</span>
+          <span class="leg-item"><i class="cor-desk"></i> 1024px Desktop</span>
+          <span class="leg-item"><i class="cor-bon"></i> Bônus</span>
+        </div>
+      </div>
+
+      <div class="editor-info-banner">
+        <span>⚡ Arraste os blocos ou clique na lacuna e depois no bloco. Tags e chaves de <code>@media</code> fecham sozinhas.</span>
+        <span id="editor-etapa-status">Rodada 1</span>
+      </div>
+
+      <div class="viewport-codigo" id="viewport-codigo" aria-label="Editor de código com lacunas"></div>
+    </section>
+
+    <!-- COLUNA 3: BANCO DE BLOCOS -->
+    <aside class="coluna-banco">
+      <div class="banco-topo">
+        <div class="banco-titulo-linha">
+          <h3>Banco de Blocos</h3>
+          <span class="banco-contador" id="contador-blocos">0 disponíveis</span>
+        </div>
+        <input type="text" id="campo-busca-blocos" class="campo-busca-blocos" placeholder="🔍 Filtrar blocos (ex: @media, grid, 768)..." title="Filtrar blocos por texto">
+      </div>
+
+      <div class="abas-categorias" id="abas-categorias"></div>
+
+      <div class="lista-blocos-disponiveis" id="lista-blocos-disponiveis"></div>
+    </aside>
+  </main>
+
+  <!-- 3. SIMULADOR DE TELAS (PRÉVIA AO VIVO) -->
+  <div class="simulador-overlay oculto" id="simulador-overlay" role="dialog" aria-label="Simulador de telas e prévia ao vivo">
+    <div class="simulador-caixa">
+      <div class="simulador-topo">
+        <div class="simulador-titulo">
+          <strong>🏟️ Simulador de Telas — Central do Brasileirão 2026</strong>
+          <span class="sim-zoom" id="sim-zoom"></span>
+        </div>
+        <div class="simulador-botoes-aparelho">
+          <button class="btn-aparelho" type="button" data-largura="375" data-altura="667" title="Simular celular em pé (375×667)">📱 Celular 375px</button>
+          <button class="btn-aparelho" type="button" data-largura="667" data-altura="375" title="Simular celular deitado (667×375)">📱↔ Deitado 667×375</button>
+          <button class="btn-aparelho" type="button" data-largura="768" data-altura="720" title="Simular tablet (768px)">📟 Tablet 768px</button>
+          <button class="btn-aparelho" type="button" data-largura="1280" data-altura="720" title="Simular notebook/desktop (1280px)">💻 Notebook 1280px</button>
+        </div>
+        <div class="simulador-acoes-dir">
+          <button class="btn-hud btn-previa" id="btn-nova-aba" type="button" title="Abrir a prévia em uma nova aba do navegador para testar com o DevTools (F12)">↗ Abrir em nova aba</button>
+          <button class="modal-fechar-btn" id="btn-fechar-simulador" type="button" title="Fechar simulador">&times;</button>
+        </div>
+      </div>
+
+      <div class="simulador-regua-barra">
+        <div class="regua-wrap">
+          <input type="range" id="sim-slider" min="320" max="1440" value="375" step="1" title="Arraste para mudar a largura da tela simulada">
+          <div class="regua-marcas">
+            <span class="marca-320">320</span>
+            <span class="marca-768" title="Breakpoint Tablet: 768px">▲ 768</span>
+            <span class="marca-1024" title="Breakpoint Desktop: 1024px">▲ 1024</span>
+            <span class="marca-1440">1440</span>
+          </div>
+        </div>
+        <div class="sim-largura-display" id="sim-largura-display">Largura: 375px</div>
+      </div>
+
+      <div class="simulador-corpo">
+        <div class="sim-mq-painel">
+          <h4>📡 Media queries ativas</h4>
+          <ul id="sim-mq-lista"></ul>
+          <p class="sim-mq-dica">Dica: aperte <code>F12</code> → <code>Ctrl+Shift+M</code> na nova aba para testar no DevTools real!</p>
+        </div>
+        <div class="sim-viewport-wrap" id="sim-viewport-wrap">
+          <div class="sim-scale-box" id="sim-scale-box">
+            <iframe id="sim-iframe" title="Prévia responsiva do site"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. MODAIS -->
+
+  <!-- Modal Identificação + Escolha do Time -->
+  <div class="modal-overlay oculto" id="modal-identificacao">
+    <div class="modal-caixa modal-identificacao-caixa">
+      <div class="modal-topo">
+        <h2>⚽ Bem-vindo ao Brasileirão Responsivo!</h2>
+      </div>
+      <form id="form-identificacao">
+        <div class="modal-corpo">
+          <p class="intro-tecnico">
+            Você é o técnico. Seu time está no <strong>Z4</strong> e só as <strong>media queries</strong> salvam a temporada!
+            Em cada rodada você assiste à <strong>Preleção</strong> e depois entra <strong>Em campo</strong>.
+          </p>
+
+          <div class="form-linha-dupla">
+            <div class="form-grupo">
+              <label for="input-nome-aluno">Seu Nome Completo</label>
+              <input type="text" id="input-nome-aluno" class="form-input" placeholder="Ex: Maria Clara Souza" required autofocus>
+            </div>
+            <div class="form-grupo">
+              <label for="select-turma-aluno">Sua Turma</label>
+              <select id="select-turma-aluno" class="form-select" required></select>
+            </div>
+          </div>
+
+          <div class="form-grupo">
+            <label>Escolha seu Time do Coração</label>
+            <div class="grade-times" id="grade-times"></div>
+          </div>
+        </div>
+        <div class="modal-rodape">
+          <button type="submit" class="btn-hud btn-entregar btn-iniciar-grande">⚽ Assumir o Time e Começar!</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Ver Modelo (3 abas) -->
+  <div class="modal-overlay oculto" id="modal-modelo">
+    <div class="modal-caixa modal-modelo-tamanho">
+      <div class="modal-topo">
+        <h2>🖼️ Modelo de Referência — Como deve ficar</h2>
+        <button class="modal-fechar-btn" type="button" data-fecha-modal="modal-modelo" title="Fechar">&times;</button>
+      </div>
+      <div class="modelo-abas">
+        <button class="modelo-aba ativa" type="button" data-modelo="celular">📱 Celular (375px)</button>
+        <button class="modelo-aba" type="button" data-modelo="tablet">📟 Tablet (768px)</button>
+        <button class="modelo-aba" type="button" data-modelo="desktop">💻 Desktop (1280px)</button>
+      </div>
+      <div class="modal-corpo modelo-corpo">
+        <img id="img-modelo-atual" src="modelo/modelo-celular.png" alt="Modelo de referência" class="img-modelo-preview">
+      </div>
+      <div class="modal-rodape">
+        <button class="btn-hud btn-previa" type="button" data-fecha-modal="modal-modelo">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Comprovante / É Campeão -->
+  <div class="modal-overlay oculto" id="modal-comprovante">
+    <div class="modal-caixa modal-final-caixa">
+      <div class="modal-topo">
+        <h2 id="final-titulo">🏆 É CAMPEÃO!</h2>
+        <button class="modal-fechar-btn" type="button" data-fecha-modal="modal-comprovante" title="Fechar">&times;</button>
+      </div>
+      <div class="modal-corpo">
+        <div class="final-banner" id="final-banner">
+          <div class="final-taça">🏆</div>
+          <h3 id="final-subtitulo">Temporada concluída!</h3>
+          <p id="final-posicao-texto"></p>
+        </div>
+
+        <table class="tabela-comprovante">
+          <tr><td>Aluno(a):</td><td id="comp-nome">---</td></tr>
+          <tr><td>Turma:</td><td id="comp-turma">---</td></tr>
+          <tr><td>Time do coração:</td><td id="comp-time">---</td></tr>
+          <tr><td>Nota Final:</td><td id="comp-nota" class="comp-nota">---</td></tr>
+          <tr><td>Tempo de jogo:</td><td id="comp-tempo">---</td></tr>
+          <tr><td>VARs utilizados:</td><td id="comp-vars">---</td></tr>
+          <tr><td>Data/Hora:</td><td id="comp-data">---</td></tr>
+          <tr><td>Protocolo:</td><td id="comp-hash" class="comp-hash">---</td></tr>
+        </table>
+
+        <div id="comp-resumo-etapas" class="comp-resumo-etapas"></div>
+        <p id="comp-status-envio" class="comp-status-envio"></p>
+      </div>
+      <div class="modal-rodape">
+        <button class="btn-hud btn-previa" type="button" id="btn-baixar-comprovante" title="Salvar resumo em arquivo de texto">💾 Baixar Comprovante</button>
+        <button class="btn-hud btn-modelo" type="button" data-fecha-modal="modal-comprovante">Continuar revisando</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay de Gol (100% na etapa) -->
+  <div class="gol-overlay oculto" id="gol-overlay" aria-live="polite">
+    <div class="gol-cartao">
+      <div class="gol-bola">⚽</div>
+      <div class="gol-texto">GOOOOL!</div>
+      <p class="gol-narrador" id="gol-narrador"></p>
+    </div>
+  </div>
+
+  <!-- Modal Strike (só se antiCola=true) -->
+  <div class="modal-overlay oculto" id="modal-strike">
+    <div class="modal-caixa modal-strike">
+      <div class="modal-corpo">
+        <div style="font-size:44px">🟨</div>
+        <h2 style="color:#ffd60a;margin:8px 0">Cartão Amarelo — Saída Detectada</h2>
+        <p id="strike-modal-desc">Evite sair da aba do exercício (saídas registradas: 0).</p>
+      </div>
+      <div class="modal-rodape" style="justify-content:center">
+        <button class="btn-hud btn-entregar" type="button" data-fecha-modal="modal-strike">Voltar ao Jogo</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confete-canvas" class="confete-canvas"></canvas>
+
+  <!-- SCRIPTS -->
+  <script src="js/etapas.js"></script>
+  <script src="js/gabarito.dat.js"></script>
+  <script src="js/laboratorio.js"></script>
+  <script src="js/exercicio.js"></script>
+</body>
+</html>

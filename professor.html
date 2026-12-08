@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel do Professor — Brasileirão Responsivo</title>
+<style>
+  :root{
+    --bg:#0b1f14; --panel:#0f2d1c; --border:#1f5a36; --yellow:#ffd60a; --green:#22c55e;
+    --red:#ef4444; --text:#f4f6f5; --muted:#9db8a8;
+    --sans:'Poppins','Segoe UI',Roboto,Arial,sans-serif; --mono:'Fira Code',Consolas,'Courier New',monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.5;
+    background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.015) 0 60px,transparent 60px 120px);}
+  h1,h2,h3{margin:0}
+  button,input{font-family:inherit;font-size:inherit}
+  .hidden{display:none!important}
+
+  /* Login */
+  #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+  .login-card{width:100%;max-width:440px;background:var(--panel);border:1px solid var(--border);border-top:4px solid var(--yellow);
+    border-radius:12px;padding:28px;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+  .login-card h1{font-size:22px;color:var(--yellow)}
+  .login-card p.sub{color:var(--muted);margin:4px 0 20px}
+  label{display:block;font-weight:600;margin:14px 0 6px;font-size:13px}
+  input[type=text],input[type=password],input[type=url],input[type=search]{
+    width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:#0b1f14;color:var(--text);outline:none}
+  input:focus{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(255,214,10,.25)}
+  .btn{cursor:pointer;border:1px solid var(--border);background:var(--panel);color:var(--text);padding:8px 14px;border-radius:8px;font-weight:600}
+  .btn:hover{border-color:var(--yellow)}
+  .btn-primary{background:var(--yellow);color:#0b1f14;border-color:var(--yellow)}
+  .btn-primary:hover{filter:brightness(1.08)}
+  .btn-block{width:100%;margin-top:20px;padding:11px}
+  .erro{margin-top:14px;padding:10px 12px;border-radius:8px;background:rgba(239,68,68,.12);border:1px solid var(--red);color:#fecaca}
+  .link{background:none;border:none;color:var(--green);cursor:pointer;text-decoration:underline;padding:0;margin-top:14px;font-weight:600}
+
+  /* Ajuda */
+  .ajuda{margin-top:14px;padding:12px 14px;background:#0b1f14;border:1px dashed var(--border);border-radius:8px;color:var(--muted);font-size:13px}
+  .ajuda ol{margin:6px 0 0;padding-left:20px}
+  .ajuda code{font-family:var(--mono);color:var(--yellow)}
+
+  /* Painel */
+  header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+    padding:14px 22px;background:var(--panel);border-bottom:2px solid var(--border)}
+  header.top h1{font-size:18px;color:var(--yellow)}
+  header.top .acoes{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .status{color:var(--muted);font-size:12px;font-family:var(--mono)}
+  main{padding:20px 22px;max-width:1500px;margin:0 auto}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+  .tab{cursor:pointer;padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-weight:600;font-size:13px}
+  .tab.ativa{background:var(--green);border-color:var(--green);color:#052e16}
+  .tab small{opacity:.75;margin-left:4px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+  .card{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--yellow);border-radius:10px;padding:12px 14px}
+  .card .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .card .v{font-size:24px;font-weight:700;font-family:var(--mono);color:var(--yellow)}
+  .barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+  .barra input[type=search]{max-width:280px}
+  .barra label.chk{display:flex;gap:6px;align-items:center;margin:0;font-weight:500;cursor:pointer}
+  .barra .espaco{flex:1}
+  .tabela-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--border);border-radius:10px}
+  table{border-collapse:collapse;width:100%;min-width:1000px}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid rgba(31,90,54,.55);white-space:nowrap}
+  th{position:sticky;top:0;background:#0c2617;color:var(--yellow);font-size:12px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;user-select:none}
+  th:hover{background:#133a24}
+  th .seta{font-size:10px;margin-left:3px;color:var(--green)}
+  tbody tr:hover{background:rgba(34,197,94,.07)}
+  td.num{text-align:right;font-family:var(--mono)}
+  td.nome{font-weight:600;white-space:normal;min-width:160px}
+  .badge{display:inline-block;min-width:44px;text-align:center;padding:2px 10px;border-radius:999px;font-weight:700;font-family:var(--mono)}
+  .badge.ok{background:rgba(34,197,94,.2);color:#86efac;border:1px solid var(--green)}
+  .badge.ruim{background:rgba(239,68,68,.18);color:#fca5a5;border:1px solid var(--red)}
+  .vazio{padding:30px;text-align:center;color:var(--muted)}
+  .strike{color:#fca5a5;font-weight:700}
+
+  /* Modal */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+  .modal{background:var(--panel);border:1px solid var(--border);border-top:4px solid var(--yellow);border-radius:12px;width:100%;max-width:760px;max-height:90vh;overflow:auto;padding:20px}
+  .modal h2{color:var(--yellow);font-size:18px}
+  .modal .meta{color:var(--muted);margin:2px 0 14px}
+  .posicao{display:flex;align-items:center;gap:14px;background:#0b1f14;border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .posicao .n{font-size:34px;font-weight:700;font-family:var(--mono);color:var(--yellow)}
+  .posicao .zona{font-weight:700}
+  pre{margin:0;background:#06140c;border:1px solid var(--border);border-radius:8px;padding:12px;font-family:var(--mono);font-size:13px;overflow:auto;max-height:340px;white-space:pre-wrap;word-break:break-word;color:#d1fae5}
+  .modal .fim{display:flex;justify-content:flex-end;margin-top:14px}
+  .passos{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .passos span{font-family:var(--mono);font-size:12px;padding:3px 8px;border-radius:6px;border:1px solid var(--border);background:#0b1f14}
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<section id="login">
+  <form class="login-card" id="formLogin" autocomplete="off">
+    <h1>⚽ Painel do Professor</h1>
+    <p class="sub">Brasileirão Responsivo — Media Queries</p>
+
+    <label for="inUrl">URL do Apps Script (termina em /exec)</label>
+    <input type="url" id="inUrl" placeholder="https://script.google.com/macros/s/.../exec" spellcheck="false">
+
+    <label for="inSenha">Senha do professor</label>
+    <input type="password" id="inSenha" placeholder="Senha definida no Codigo.gs" autocomplete="current-password">
+
+    <div id="loginErro" class="erro hidden" role="alert"></div>
+    <button class="btn btn-primary btn-block" type="submit" id="btnEntrar">Entrar</button>
+    <button class="link" type="button" id="btnAjudaLogin">❓ Como configurar?</button>
+
+    <div class="ajuda hidden" id="ajudaLogin">
+      <strong>Configuração rápida</strong>
+      <ol>
+        <li>Crie uma planilha no Google Sheets → <code>Extensões › Apps Script</code>.</li>
+        <li>Cole o arquivo <code>apps-script/Codigo.gs</code> e troque <code>SENHA_PROFESSOR</code>.</li>
+        <li><code>Implantar › Nova implantação › App da Web</code> — executar como <em>Eu</em>, acesso <em>Qualquer pessoa</em>.</li>
+        <li>Copie a URL terminada em <code>/exec</code> e cole acima. A senha é validada só pelo Apps Script.</li>
+      </ol>
+      Detalhes completos em <code>apps-script/COMO_CONFIGURAR.md</code>.
+    </div>
+  </form>
+</section>
+
+<!-- ============ PAINEL ============ -->
+<section id="painel" class="hidden">
+  <header class="top">
+    <h1>⚽ Brasileirão Responsivo — Painel do Professor</h1>
+    <div class="acoes">
+      <span class="status" id="status">—</span>
+      <button class="btn" id="btnAtualizar" type="button">🔄 Atualizar</button>
+      <button class="btn" id="btnCsv" type="button">⬇ Exportar CSV</button>
+      <button class="btn" id="btnAjuda" type="button">❓ Ajuda</button>
+      <button class="btn" id="btnSair" type="button">Sair</button>
+    </div>
+  </header>
+  <main>
+    <div class="ajuda hidden" id="ajudaPainel" style="margin:0 0 16px">
+      <strong>Ajuda</strong>
+      <ol>
+        <li>Cada aba é uma turma, criada automaticamente na planilha quando chega a primeira entrega.</li>
+        <li>Por padrão aparece só a <b>última entrega</b> de cada aluno (Nome + Turma). Marque “mostrar todas as entregas” para ver o histórico.</li>
+        <li>Clique no cabeçalho para ordenar. O botão 👁 mostra o código da Etapa 8 e a posição na tabela.</li>
+        <li>Os dados são atualizados sozinhos a cada 30 s. A URL e a senha são configuradas conforme <code>apps-script/COMO_CONFIGURAR.md</code>.</li>
+      </ol>
+    </div>
+    <div id="erroPainel" class="erro hidden" role="alert" style="margin:0 0 14px"></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="cards" id="cards"></div>
+    <div class="barra">
+      <input type="search" id="filtro" placeholder="🔎 Filtrar por nome...">
+      <label class="chk"><input type="checkbox" id="chkTodas"> mostrar todas as entregas</label>
+      <span class="espaco"></span>
+      <span class="status" id="contagem"></span>
+    </div>
+    <div class="tabela-wrap"><table id="tabela"><thead></thead><tbody></tbody></table></div>
+  </main>
+</section>
+
+<div id="modalWrap" class="overlay hidden"></div>
+
+<script>
+(function(){
+  'use strict';
+  var KEY_URL = 'br_mq_api_url';
+  var KEY_SENHA = 'br_mq_prof_senha';
+  var INTERVALO = 30000;
+
+  var COLUNAS = [
+    {k:'Nome', t:'Nome', tipo:'txt', cls:'nome'},
+    {k:'Turma', t:'Turma', tipo:'txt'},
+    {k:'Time', t:'Time', tipo:'txt'},
+    {k:'Nota Final', t:'Nota', tipo:'num', nota:true},
+    {k:'Tempo Total', t:'Tempo', tipo:'tempo'},
+    {k:'E1', t:'E1', tipo:'num'},{k:'E2', t:'E2', tipo:'num'},{k:'E3', t:'E3', tipo:'num'},{k:'E4', t:'E4', tipo:'num'},
+    {k:'E5', t:'E5', tipo:'num'},{k:'E6', t:'E6', tipo:'num'},{k:'E7', t:'E7', tipo:'num'},{k:'E8', t:'E8', tipo:'num'},
+    {k:'Bônus', t:'Bônus', tipo:'num'},
+    {k:'VARs', t:'VARs', tipo:'num'},
+    {k:'Tentativas', t:'Tentativas', tipo:'num'},
+    {k:'Strikes', t:'Strikes', tipo:'num', strike:true}
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+  var estado = { turmas:{}, aba:'__todas__', ordem:{k:'Nota Final', dir:-1}, filtro:'', todas:false, linhasAtuais:[], timer:null, carregando:false };
+
+  /* ---------- utilidades ---------- */
+  function esc(v){
+    return String(v === null || v === undefined ? '' : v)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function num(v){ var n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : 0; }
+  function tempoSeg(v){
+    var p = String(v || '').trim();
+    if (v instanceof Date) return 0;
+    var m = p.match(/(\d+):(\d{2}):(\d{2})/);
+    if (m) return (+m[1])*3600 + (+m[2])*60 + (+m[3]);
+    m = p.match(/^(\d+):(\d{2})$/);
+    return m ? (+m[1])*60 + (+m[2]) : 0;
+  }
+  function fmtTempo(s){
+    s = Math.round(s);
+    var h = Math.floor(s/3600), m = Math.floor((s%3600)/60), x = s%60;
+    function d(n){ return (n<10?'0':'')+n; }
+    return d(h)+':'+d(m)+':'+d(x);
+  }
+  function fmtNum(n){ return (Math.round(n*10)/10).toString().replace('.', ','); }
+  function posicao(nota){ return 20 - Math.round(nota/100*19); }
+  function mostrarErro(el, msg){ el.textContent = msg; el.classList.remove('hidden'); }
+  function limparErro(el){ el.textContent=''; el.classList.add('hidden'); }
+
+  /* ---------- login / sessão ---------- */
+  $('inUrl').value = localStorage.getItem(KEY_URL) || '';
+  $('btnAjudaLogin').onclick = function(){ $('ajudaLogin').classList.toggle('hidden'); };
+  $('btnAjuda').onclick = function(){ $('ajudaPainel').classList.toggle('hidden'); };
+
+  $('formLogin').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var url = $('inUrl').value.trim(), senha = $('inSenha').value;
+    limparErro($('loginErro'));
+    if (!url) return mostrarErro($('loginErro'), 'Informe a URL do Apps Script (a que termina em /exec).');
+    if (!/^https?:\/\//i.test(url)) return mostrarErro($('loginErro'), 'A URL deve começar com https://');
+    if (!senha) return mostrarErro($('loginErro'), 'Digite a senha do professor.');
+    localStorage.setItem(KEY_URL, url);
+    $('btnEntrar').disabled = true; $('btnEntrar').textContent = 'Entrando...';
+    carregar(url, senha, true).then(function(ok){
+      $('btnEntrar').disabled = false; $('btnEntrar').textContent = 'Entrar';
+      if (!ok.ok) return mostrarErro($('loginErro'), ok.msg);
+      sessionStorage.setItem(KEY_SENHA, senha);
+      $('inSenha').value = '';
+      entrarPainel();
+    });
+  });
+
+  function entrarPainel(){
+    $('login').classList.add('hidden'); $('painel').classList.remove('hidden');
+    renderTudo();
+    clearInterval(estado.timer);
+    estado.timer = setInterval(function(){ atualizar(true); }, INTERVALO);
+  }
+  function sair(){
+    clearInterval(estado.timer);
+    sessionStorage.removeItem(KEY_SENHA);
+    estado.turmas = {};
+    $('painel').classList.add('hidden'); $('login').classList.remove('hidden');
+  }
+  $('btnSair').onclick = sair;
+
+  function atualizar(silencioso){
+    var url = localStorage.getItem(KEY_URL), senha = sessionStorage.getItem(KEY_SENHA);
+    if (!url || !senha) return sair();
+    $('status').textContent = 'atualizando...';
+    carregar(url, senha, false).then(function(r){
+      if (!r.ok){
+        mostrarErro($('erroPainel'), r.msg);
+        $('status').textContent = 'falha ao atualizar';
+        if (r.senha) sair();
+      } else { limparErro($('erroPainel')); renderTudo(); }
+    });
+  }
+  $('btnAtualizar').onclick = function(){ atualizar(false); };
+
+  /* ---------- rede ---------- */
+  function carregar(url, senha, login){
+    if (estado.carregando) return Promise.resolve({ok:false, msg:'Aguarde, já existe uma atualização em andamento.'});
+    estado.carregando = true;
+    var sep = url.indexOf('?') >= 0 ? '&' : '?';
+    return fetch(url + sep + 'senha=' + encodeURIComponent(senha) + '&_=' + Date.now())
+      .then(function(r){
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      })
+      .then(function(txt){
+        var j;
+        try { j = JSON.parse(txt); }
+        catch(e){ return {ok:false, msg:'A URL não respondeu com dados válidos. Confira se é a URL /exec da implantação e se o acesso está como “Qualquer pessoa”.'}; }
+        if (j.status !== 'OK'){
+          var senhaErr = /senha/i.test(j.erro || '');
+          return {ok:false, senha:senhaErr, msg: j.erro || 'Erro desconhecido no Apps Script.'};
+        }
+        estado.turmas = j.turmas || {};
+        estado.ultima = new Date();
+        return {ok:true};
+      })
+      .catch(function(e){
+        var off = (typeof navigator !== 'undefined' && navigator.onLine === false);
+        return {ok:false, msg: off ? 'Sem conexão com a internet.' :
+          'Não foi possível acessar o Apps Script (' + (e && e.message ? e.message : 'falha de rede') + '). Verifique a internet e a URL.'};
+      })
+      .then(function(r){ estado.carregando = false; return r; });
+  }
+
+  /* ---------- dados ---------- */
+  function linhasDaAba(){
+    var out = [], nomes = Object.keys(estado.turmas);
+    nomes.forEach(function(n){
+      if (estado.aba !== '__todas__' && estado.aba !== n) return;
+      var lista = estado.turmas[n] || [];
+      var mapa = {};
+      lista.forEach(function(l, i){
+        l = Object.assign({}, l, {_aba:n, _ordem:i});
+        if (estado.todas) out.push(l);
+        else mapa[String(l['Nome']).trim().toLowerCase() + '|' + String(l['Turma']).trim().toLowerCase()] = l;
+      });
+      if (!estado.todas) Object.keys(mapa).forEach(function(k){ out.push(mapa[k]); });
+    });
+    return out;
+  }
+
+  function valorOrd(l, col){
+    var v = l[col.k];
+    if (col.tipo === 'num') return num(v);
+    if (col.tipo === 'tempo') return tempoSeg(v);
+    return String(v === undefined ? '' : v).toLowerCase();
+  }
+
+  /* ---------- renderização ---------- */
+  function renderTudo(){
+    var nomes = Object.keys(estado.turmas);
+    if (estado.aba !== '__todas__' && nomes.indexOf(estado.aba) < 0) estado.aba = '__todas__';
+    renderTabs(nomes); renderTabela();
+    $('status').textContent = 'atualizado às ' + (estado.ultima || new Date()).toLocaleTimeString('pt-BR');
+  }
+
+  function renderTabs(nomes){
+    var html = '<button class="tab' + (estado.aba==='__todas__'?' ativa':'') + '" data-aba="__todas__">Todas</button>';
+    nomes.forEach(function(n){
+      html += '<button class="tab' + (estado.aba===n?' ativa':'') + '" data-aba="' + esc(n) + '">' + esc(n) +
+              '<small>(' + (estado.turmas[n]||[]).length + ')</small></button>';
+    });
+    $('tabs').innerHTML = html;
+    Array.prototype.forEach.call($('tabs').querySelectorAll('.tab'), function(b){
+      b.onclick = function(){ estado.aba = b.getAttribute('data-aba'); renderTudo(); };
+    });
+  }
+
+  function renderCards(linhas){
+    var n = linhas.length;
+    var notas = linhas.map(function(l){ return num(l['Nota Final']); });
+    var media = n ? notas.reduce(function(a,b){return a+b;},0)/n : 0;
+    var maior = n ? Math.max.apply(null, notas) : 0;
+    var tempo = n ? linhas.reduce(function(a,l){return a+tempoSeg(l['Tempo Total']);},0)/n : 0;
+    var vars = n ? linhas.reduce(function(a,l){return a+num(l['VARs']);},0)/n : 0;
+    var itens = [
+      ['Entregas', n], ['Média', n?fmtNum(media):'—'], ['Maior nota', n?fmtNum(maior):'—'],
+      ['Tempo médio', n?fmtTempo(tempo):'—'], ['VARs médios', n?fmtNum(vars):'—']
+    ];
+    $('cards').innerHTML = itens.map(function(i){
+      return '<div class="card"><div class="k">' + esc(i[0]) + '</div><div class="v">' + esc(i[1]) + '</div></div>';
+    }).join('');
+  }
+
+  function renderTabela(){
+    var todas = linhasDaAba();
+    renderCards(todas);
+    var f = estado.filtro.trim().toLowerCase();
+    var linhas = todas.filter(function(l){ return !f || String(l['Nome']).toLowerCase().indexOf(f) >= 0; });
+    var col = COLUNAS.filter(function(c){ return c.k === estado.ordem.k; })[0] || COLUNAS[3];
+    linhas.sort(function(a,b){
+      var x = valorOrd(a,col), y = valorOrd(b,col);
+      return (x < y ? -1 : x > y ? 1 : 0) * estado.ordem.dir;
+    });
+    estado.linhasAtuais = linhas;
+
+    var th = '<tr>' + COLUNAS.map(function(c){
+      var seta = c.k === estado.ordem.k ? '<span class="seta">' + (estado.ordem.dir>0?'▲':'▼') + '</span>' : '';
+      return '<th data-k="' + esc(c.k) + '">' + esc(c.t) + seta + '</th>';
+    }).join('') + '<th style="cursor:default">Código</th></tr>';
+    $('tabela').tHead.innerHTML = th;
+    Array.prototype.forEach.call($('tabela').tHead.querySelectorAll('th[data-k]'), function(h){
+      h.onclick = function(){
+        var k = h.getAttribute('data-k');
+        if (estado.ordem.k === k) estado.ordem.dir *= -1;
+        else { var c = COLUNAS.filter(function(c){return c.k===k;})[0]; estado.ordem = {k:k, dir: c.tipo==='txt'?1:-1}; }
+        renderTabela();
+      };
+    });
+
+    var corpo = linhas.map(function(l, i){
+      return '<tr>' + COLUNAS.map(function(c){
+        var v = l[c.k];
+        if (c.nota){
+          var nn = num(v);
+          return '<td class="num"><span class="badge ' + (nn>=60?'ok':'ruim') + '">' + esc(fmtNum(nn)) + '</span></td>';
+        }
+        if (c.strike) return '<td class="num' + (num(v)>0?' strike':'') + '">' + esc(num(v)) + '</td>';
+        if (c.tipo === 'num') return '<td class="num">' + esc(fmtNum(num(v))) + '</td>';
+        return '<td class="' + (c.cls||'') + (c.tipo==='tempo'?' num':'') + '">' + esc(v) + '</td>';
+      }).join('') + '<td><button class="btn" data-i="' + i + '" title="Ver código da Etapa 8">👁 ver</button></td></tr>';
+    }).join('');
+    $('tabela').tBodies[0].innerHTML = corpo ||
+      '<tr><td colspan="' + (COLUNAS.length+1) + '" class="vazio">Nenhuma entrega encontrada.</td></tr>';
+    Array.prototype.forEach.call($('tabela').querySelectorAll('button[data-i]'), function(b){
+      b.onclick = function(){ abrirModal(estado.linhasAtuais[+b.getAttribute('data-i')]); };
+    });
+    $('contagem').textContent = linhas.length + ' de ' + todas.length + ' linha(s)';
+  }
+
+  $('filtro').addEventListener('input', function(){ estado.filtro = this.value; renderTabela(); });
+  $('chkTodas').addEventListener('change', function(){ estado.todas = this.checked; renderTabela(); });
+
+  /* ---------- modal ---------- */
+  function abrirModal(l){
+    if (!l) return;
+    var nota = num(l['Nota Final']), pos = posicao(nota);
+    var zona = pos <= 4 ? '🏆 Zona de Libertadores' : pos <= 12 ? 'Meio de tabela' : pos <= 16 ? '⚠ Atenção' : '🔻 Zona de rebaixamento';
+    var codigo = String(l['Código Etapa 8'] === undefined ? '' : l['Código Etapa 8']);
+    var passos = ['E1','E2','E3','E4','E5','E6','E7','E8','Bônus'].map(function(k){
+      return '<span>' + esc(k) + ': ' + esc(fmtNum(num(l[k]))) + '</span>';
+    }).join('');
+    $('modalWrap').innerHTML =
+      '<div class="modal" role="dialog" aria-modal="true">' +
+        '<h2>' + esc(l['Nome']) + '</h2>' +
+        '<div class="meta">' + esc(l['Turma']) + ' · ' + esc(l['Time']) + ' · entregue em ' + esc(l['Data/Hora']) + '</div>' +
+        '<div class="posicao"><div class="n">' + esc(pos) + 'º</div><div><div class="zona">' + esc(zona) + '</div>' +
+          '<div style="color:var(--muted)">Nota ' + esc(fmtNum(nota)) + ' → posição ' + esc(pos) + 'º de 20 · ' +
+          esc(l['VARs']) + ' VAR(s) · ' + esc(l['Tentativas']) + ' tentativa(s) · ' + esc(l['Tempo Total']) + '</div></div></div>' +
+        '<div class="passos">' + passos + '</div>' +
+        '<h3 style="margin-bottom:6px;font-size:14px">Código digitado na Etapa 8</h3>' +
+        '<pre id="preCodigo"></pre>' +
+        '<div class="fim"><button class="btn btn-primary" id="btnFechar" type="button">Fechar</button></div>' +
+      '</div>';
+    $('preCodigo').textContent = codigo || '(sem código enviado)';
+    $('modalWrap').classList.remove('hidden');
+    $('btnFechar').onclick = fecharModal;
+  }
+  function fecharModal(){ $('modalWrap').classList.add('hidden'); $('modalWrap').innerHTML = ''; }
+  $('modalWrap').addEventListener('click', function(e){ if (e.target === this) fecharModal(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') fecharModal(); });
+
+  /* ---------- CSV ---------- */
+  function csvCel(v){
+    var s = String(v === null || v === undefined ? '' : v).replace(/\r?\n/g, ' ');
+    if (/^[=+\-@]/.test(s)) s = "'" + s;   // evita injeção de fórmula no Excel
+    return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  $('btnCsv').onclick = function(){
+    var linhas = estado.linhasAtuais;
+    if (!linhas.length) return alert('Não há dados para exportar.');
+    var cab = COLUNAS.map(function(c){return c.t;}).concat(['Data/Hora','Código Etapa 8']);
+    var out = [cab.map(csvCel).join(';')];
+    linhas.forEach(function(l){
+      var r = COLUNAS.map(function(c){ return csvCel(l[c.k]); });
+      r.push(csvCel(l['Data/Hora'])); r.push(csvCel(l['Código Etapa 8']));
+      out.push(r.join(';'));
+    });
+    var blob = new Blob(['\uFEFF' + out.join('\r\n')], {type:'text/csv;charset=utf-8;'});
+    var a = document.createElement('a');
+    var nomeAba = estado.aba === '__todas__' ? 'todas' : estado.aba.replace(/[^\w\-]+/g, '_');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'brasileirao-' + nomeAba + '.csv';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  };
+
+  /* ---------- sessão existente ---------- */
+  if (sessionStorage.getItem(KEY_SENHA) && localStorage.getItem(KEY_URL)){
+    carregar(localStorage.getItem(KEY_URL), sessionStorage.getItem(KEY_SENHA), true).then(function(r){
+      if (r.ok) entrarPainel(); else sessionStorage.removeItem(KEY_SENHA);
+    });
+  }
+})();
+</script>
+</body>
+</html>

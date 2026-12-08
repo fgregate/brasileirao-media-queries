@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prévia ao Vivo — Central do Brasileirão 2026</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; font-family: 'Segoe UI', sans-serif; background: #07160e; color: #f4f6f5; display: flex; flex-direction: column; overflow: hidden; }
+    header { background: #0b1f14; border-bottom: 2px solid #ffd60a; padding: 7px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; gap: 10px; }
+    .info { display: flex; align-items: center; gap: 8px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; }
+    #largura-atual { font-family: Consolas, monospace; color: #ffd60a; font-weight: 700; }
+    iframe { flex: 1; width: 100%; border: none; background: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="info">
+      <span class="dot"></span>
+      <strong>Prévia ao Vivo</strong>
+      <span id="aluno-info">Aguardando código...</span>
+    </div>
+    <div>
+      <span>Largura da janela: <span id="largura-atual">--</span> · Aperte <code>F12</code> → <code>Ctrl+Shift+M</code> para testar no DevTools</span>
+    </div>
+  </header>
+  <iframe id="frame" title="Prévia do site"></iframe>
+  <script>
+    const frame = document.getElementById("frame");
+    const alunoInfo = document.getElementById("aluno-info");
+    const largEl = document.getElementById("largura-atual");
+    let ultimo = "";
+
+    function atualizarLargura() { largEl.textContent = window.innerWidth + "px"; }
+    window.addEventListener("resize", atualizarLargura);
+    atualizarLargura();
+
+    function render(data) {
+      if (!data || data.tipo !== "ATUALIZAR_PREVIA") return;
+      if (data.aluno && data.aluno.nome) {
+        alunoInfo.textContent = `• ${data.aluno.nome} (${data.aluno.turma})`;
+      }
+      if (data.html && data.html !== ultimo) {
+        ultimo = data.html;
+        frame.srcdoc = data.html;
+      }
+    }
+
+    try {
+      const ch = new BroadcastChannel("br_mq_comms");
+      ch.onmessage = (e) => render(e.data);
+      ch.postMessage({ tipo: "PREVIA_PRONTA" });
+    } catch (e) {}
+
+    window.addEventListener("message", (e) => render(e.data));
+    window.addEventListener("storage", (e) => {
+      if (e.key === "br_mq_previa_sync" && e.newValue) {
+        try { render(JSON.parse(e.newValue)); } catch (err) {}
+      }
+    });
+    if (window.opener && !window.opener.closed) {
+      try { window.opener.postMessage({ tipo: "PREVIA_PRONTA" }, "*"); } catch (e) {}
+    }
+    try {
+      const salvo = localStorage.getItem("br_mq_previa_sync");
+      if (salvo) render(JSON.parse(salvo));
+    } catch (e) {}
+  </script>
+</body>
+</html>

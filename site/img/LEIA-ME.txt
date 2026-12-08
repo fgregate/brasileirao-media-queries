@@ -1,0 +1,22 @@
+IMAGENS DO EXERCÍCIO "BRASILEIRÃO RESPONSIVO"
+=============================================
+
+Todas as imagens desta pasta são ORIGINAIS, criadas especialmente para este
+exercício, em formato SVG (vetorial). Nenhuma foi baixada da internet e nenhuma
+reproduz marcas, escudos ou logotipos oficiais. Os escudos são estilizados,
+usam apenas as cores tradicionais dos clubes e uma sigla em texto.
+Todos os dados (clubes, siglas, placares, tabela) são FICTÍCIOS.
+
+Arquivos:
+  escudos/<id>.svg      20 escudos estilizados (100 x 120)
+  logo-brasileirao.svg  logo original "BR 26" (64 x 64)
+  estadio.svg           ilustração de estádio à noite (1200 x 400)
+  chuteira.svg          ícone de chuteira (64 x 64)
+
+Dica para o professor:
+Você pode trocar qualquer imagem por outra, desde que mantenha o MESMO NOME
+de arquivo. Mantenha também as dimensões intrínsecas, principalmente:
+  estadio.svg = 1200 x 400 px
+O exercício depende dessa largura intrínseca de 1200px: sem "max-width: 100%"
+a imagem "estoura" a tela de um celular de 375px, e é isso que o aluno
+deve corrigir com CSS.

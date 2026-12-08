@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
+  <title>Chuteira</title>
+  <path d="M6 16 H20 L22 24 C26 30 34 30 42 34 C50 37 58 38 58 46 V48 H6 Z" fill="#ffd60a" stroke="#1f2937" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M6 44 H58 V49 H6 Z" fill="#1f2937"/>
+  <rect x="10" y="51" width="5" height="7" rx="1.5" fill="#1f2937"/><rect x="24" y="51" width="5" height="7" rx="1.5" fill="#1f2937"/><rect x="38" y="51" width="5" height="7" rx="1.5" fill="#1f2937"/><rect x="50" y="51" width="5" height="7" rx="1.5" fill="#1f2937"/>
+  <g stroke="#1f2937" stroke-width="2.5" stroke-linecap="round"><path d="M26 31l5-5M32 33l5-5M38 35l5-5"/></g>
+  <path d="M6 16 H20 L21 20 H6 Z" fill="#1f2937"/>
+  <path d="M46 40 q6 1 8 4" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round"/>
+</svg>
