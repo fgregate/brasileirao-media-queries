@@ -3,7 +3,7 @@
    ========================================================================== */
 
 const CONFIG = {
-  urlApi: "COLE_AQUI_A_URL_DO_APPS_SCRIPT",
+  urlApi: "https://script.google.com/macros/s/AKfycbxQk1LY7iRHGzTEE_gVWfEEbC4tzGcr3pP4iFvSxeRnCYYlq45a1LLQ5zvL2O4YlobW/exec",
   turmas: [
     { valor: "DETS-I-1A-26CT/S", rotulo: "Turma A — DETS-I-1A-26CT/S" },
     { valor: "DETS-I-1B-26CT/S", rotulo: "Turma B — DETS-I-1B-26CT/S" }
